@@ -1,0 +1,764 @@
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #050609;
+
+    color: white;
+}
+
+body {
+    touch-action: none;
+}
+
+
+/* =====================================================
+   GAME
+===================================================== */
+
+#game {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #050609;
+}
+
+canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+
+/* =====================================================
+   HIDDEN
+===================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   HOME PAGE
+===================================================== */
+
+#homeScreen {
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(75, 80, 95, 0.18),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            145deg,
+            #090a0d 0%,
+            #111318 45%,
+            #050608 100%
+        );
+
+    overflow: hidden;
+}
+
+
+/* Subtle stars */
+
+#homeScreen::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.25;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            white 1px,
+            transparent 1px
+        );
+
+    background-size: 85px 85px;
+
+    pointer-events: none;
+}
+
+
+/* Subtle planet */
+
+#homeScreen::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 480px;
+    height: 480px;
+
+    right: -220px;
+    top: -170px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 35% 35%,
+            #343941,
+            #171a1f 50%,
+            #08090b 75%
+        );
+
+    opacity: 0.65;
+
+    box-shadow:
+        -40px 30px 100px rgba(0, 0, 0, 0.8);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   SCREENS
+===================================================== */
+
+.screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 50;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   HOME CONTENT
+===================================================== */
+
+.home-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: min(550px, 90%);
+
+    padding: 45px 30px;
+}
+
+
+.small-label {
+
+    margin-bottom: 14px;
+
+    color: #a9adb5;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+}
+
+
+.home-content h1 {
+
+    margin-bottom: 15px;
+
+    font-size: clamp(
+        42px,
+        9vw,
+        82px
+    );
+
+    letter-spacing: 8px;
+
+    font-weight: 800;
+
+    color: #f4f4f4;
+
+    text-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.8);
+}
+
+
+.subtitle {
+
+    max-width: 420px;
+
+    margin:
+        0 auto 35px;
+
+    color: #a9adb5;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button {
+
+    border: none;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+.main-button {
+
+    display: block;
+
+    width: 260px;
+
+    margin: 0 auto 14px;
+
+    padding: 16px 25px;
+
+    background: #e8e8e8;
+
+    color: #101114;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    transition:
+        transform 0.2s,
+        background 0.2s;
+}
+
+
+.main-button:hover {
+
+    transform: translateY(-2px);
+
+    background: white;
+}
+
+
+.main-button:active {
+
+    transform: scale(0.97);
+}
+
+
+.secondary-button {
+
+    display: block;
+
+    width: 260px;
+
+    margin: 0 auto;
+
+    padding: 14px 25px;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        0.04
+    );
+
+    color: #d5d7db;
+
+    border: 1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.15
+        );
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    letter-spacing: 1.5px;
+
+    transition: 0.2s;
+}
+
+
+.secondary-button:hover {
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.08
+        );
+}
+
+
+/* =====================================================
+   INSTRUCTIONS
+===================================================== */
+
+.instructions {
+
+    margin: 25px auto 0;
+
+    max-width: 400px;
+
+    padding: 20px;
+
+    border-top: 1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.1
+        );
+
+    color: #9da1aa;
+
+    font-size: 12px;
+
+    line-height: 2;
+}
+
+
+.instructions h3 {
+
+    color: #e4e5e7;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+
+.instructions strong {
+
+    display: inline-block;
+
+    min-width: 25px;
+
+    padding: 1px 5px;
+
+    margin: 0 2px;
+
+    color: #eee;
+
+    border: 1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.2
+        );
+
+    border-radius: 3px;
+
+    font-size: 10px;
+}
+
+
+.home-footer {
+
+    margin-top: 35px;
+
+    color: #555962;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   HUD
+===================================================== */
+
+#hud {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 58px;
+
+    z-index: 20;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 14px;
+
+    background:
+        rgba(
+            4,
+            5,
+            8,
+            0.78
+        );
+
+    border-bottom: 1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.08
+        );
+
+    backdrop-filter: blur(8px);
+}
+
+
+#pauseButton {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 6px;
+
+    background: #e9edf1;
+
+    color: #15171b;
+
+    font-size: 19px;
+
+    font-weight: bold;
+}
+
+
+.wave {
+
+    margin-left: 14px;
+
+    color: #e6e7e9;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+.wave span {
+
+    color: #ffffff;
+}
+
+
+.lives {
+
+    margin-left: 25px;
+
+    color: #f0b323;
+
+    font-size: 15px;
+
+    letter-spacing: 3px;
+
+    white-space: nowrap;
+}
+
+
+.score {
+
+    margin-left: auto;
+
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   MOBILE FIRE
+===================================================== */
+
+#mobileShoot {
+
+    display: none;
+
+    position: absolute;
+
+    right: 18px;
+    bottom: 22px;
+
+    z-index: 30;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            30,
+            30,
+            34,
+            0.75
+        );
+
+    border: 2px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.4
+        );
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   GAME OVER / PAUSE
+===================================================== */
+
+#gameOver,
+#pauseScreen {
+
+    background:
+        rgba(
+            3,
+            4,
+            7,
+            0.84
+        );
+
+    backdrop-filter: blur(10px);
+}
+
+
+.game-over-box {
+
+    width: min(
+        430px,
+        88%
+    );
+
+    padding: 40px 25px;
+
+    background:
+        rgba(
+            15,
+            17,
+            21,
+            0.95
+        );
+
+    border: 1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.12
+        );
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 25px 80px
+        rgba(
+            0,
+            0,
+            0,
+            0.6
+        );
+}
+
+
+.game-over-box h1 {
+
+    margin-bottom: 15px;
+
+    font-size: 34px;
+
+    letter-spacing: 4px;
+}
+
+
+.game-over-box p {
+
+    color: #858a93;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+
+#finalScore {
+
+    margin: 10px 0 30px;
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    #hud {
+
+        height: 52px;
+
+        padding: 0 8px;
+    }
+
+
+    #pauseButton {
+
+        width: 36px;
+        height: 36px;
+    }
+
+
+    .wave {
+
+        margin-left: 8px;
+
+        font-size: 12px;
+    }
+
+
+    .lives {
+
+        margin-left: 10px;
+
+        font-size: 11px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .score {
+
+        font-size: 19px;
+    }
+
+
+    #mobileShoot {
+
+        display: block;
+    }
+
+
+    .home-content {
+
+        padding-top: 30px;
+    }
+
+
+    .home-content h1 {
+
+        font-size: 43px;
+
+        letter-spacing: 5px;
+    }
+
+
+    .subtitle {
+
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-height: 650px) {
+
+    .home-content {
+
+        transform:
+            scale(0.85);
+    }
+
+
+    .home-content h1 {
+
+        margin-bottom: 8px;
+    }
+
+
+    .home-footer {
+
+        margin-top: 20px;
+    }
+}

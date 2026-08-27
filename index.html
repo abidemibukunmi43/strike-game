@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>Sky Strike</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<div id="game">
+
+
+    <!-- =========================
+         GAME HUD
+    ========================== -->
+
+    <div id="hud" class="hidden">
+
+        <button id="pauseButton">
+            Ⅱ
+        </button>
+
+
+        <div class="wave">
+            WAVE
+            <span id="wave">1</span>/4
+        </div>
+
+
+        <div class="lives" id="lives">
+            ● ● ● ● ●
+        </div>
+
+
+        <div class="score">
+            <span id="score">0000000</span>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         HOME PAGE
+    ========================== -->
+
+    <div id="homeScreen" class="screen">
+
+        <div class="home-content">
+
+            <div class="small-label">
+                AERIAL COMBAT SYSTEM
+            </div>
+
+
+            <h1>
+                SKY STRIKE
+            </h1>
+
+
+            <p class="subtitle">
+                Enter the battlefield.
+                Defend the skies.
+            </p>
+
+
+            <button
+                id="startButton"
+                class="main-button">
+
+                START MISSION
+
+            </button>
+
+
+            <button
+                id="howButton"
+                class="secondary-button">
+
+                HOW TO PLAY
+
+            </button>
+
+
+            <div
+                id="instructions"
+                class="instructions hidden">
+
+                <h3>
+                    CONTROLS
+                </h3>
+
+
+                <p>
+
+                    <strong>A</strong>
+                    <strong>D</strong>
+                    <strong>S</strong>
+                    <strong>F</strong>
+
+                    Move
+
+                </p>
+
+
+                <p>
+
+                    <strong>SPACE</strong>
+
+                    Fire
+
+                </p>
+
+
+                <p>
+
+                    <strong>PHONE:</strong>
+
+                    Drag anywhere on the screen
+                    to move your aircraft.
+
+                </p>
+
+            </div>
+
+
+            <div class="home-footer">
+
+                SKY STRIKE • AERIAL DEFENSE
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GAME OVER
+    ========================== -->
+
+    <div
+        id="gameOver"
+        class="screen hidden">
+
+        <div class="game-over-box">
+
+            <div class="small-label">
+                MISSION COMPLETE
+            </div>
+
+
+            <h1>
+                MISSION OVER
+            </h1>
+
+
+            <p>
+                FINAL SCORE
+            </p>
+
+
+            <div id="finalScore">
+                0000000
+            </div>
+
+
+            <button
+                id="restartButton"
+                class="main-button">
+
+                PLAY AGAIN
+
+            </button>
+
+
+            <button
+                id="homeButton"
+                class="secondary-button">
+
+                MAIN MENU
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PAUSE
+    ========================== -->
+
+    <div
+        id="pauseScreen"
+        class="screen hidden">
+
+        <div class="game-over-box">
+
+            <h1>
+                PAUSED
+            </h1>
+
+
+            <p>
+                Mission temporarily suspended.
+            </p>
+
+
+            <button
+                id="resumeButton"
+                class="main-button">
+
+                RESUME
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MOBILE FIRE BUTTON
+    ========================== -->
+
+    <button id="mobileShoot">
+        FIRE
+    </button>
+
+
+</div>
+
+
+<!-- =========================
+     THREE.JS + GAME
+========================== -->
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>
