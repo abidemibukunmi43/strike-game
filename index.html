@@ -1,254 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-                   initial-scale=1.0,
-                   maximum-scale=1.0,
-                   user-scalable=no">
-
-    <title>Sky Strike</title>
-
-    <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="Sky Strike — a 30-level space combat game.">
+  <title>Sky Strike | Space Combat</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
+  <div id="game"></div>
 
-<div id="game">
-
-
-    <!-- =========================
-         GAME HUD
-    ========================== -->
-
-    <div id="hud" class="hidden">
-
-        <button id="pauseButton">
-            Ⅱ
-        </button>
-
-
-        <div class="wave">
-            WAVE
-            <span id="wave">1</span>/4
-        </div>
-
-
-        <div class="lives" id="lives">
-            ● ● ● ● ●
-        </div>
-
-
-        <div class="score">
-            <span id="score">0000000</span>
-        </div>
-
+  <header id="hud" class="hud hidden">
+    <div class="hud-brand">
+      <span class="brand-icon">✦</span>
+      <div><strong>SKY STRIKE</strong><small>COMBAT SYSTEM</small></div>
     </div>
-
-
-    <!-- =========================
-         HOME PAGE
-    ========================== -->
-
-    <div id="homeScreen" class="screen">
-
-        <div class="home-content">
-
-            <div class="small-label">
-                AERIAL COMBAT SYSTEM
-            </div>
-
-
-            <h1>
-                SKY STRIKE
-            </h1>
-
-
-            <p class="subtitle">
-                Enter the battlefield.
-                Defend the skies.
-            </p>
-
-
-            <button
-                id="startButton"
-                class="main-button">
-
-                START MISSION
-
-            </button>
-
-
-            <button
-                id="howButton"
-                class="secondary-button">
-
-                HOW TO PLAY
-
-            </button>
-
-
-            <div
-                id="instructions"
-                class="instructions hidden">
-
-                <h3>
-                    CONTROLS
-                </h3>
-
-
-                <p>
-
-                    <strong>A</strong>
-                    <strong>D</strong>
-                    <strong>S</strong>
-                    <strong>F</strong>
-
-                    Move
-
-                </p>
-
-
-                <p>
-
-                    <strong>SPACE</strong>
-
-                    Fire
-
-                </p>
-
-
-                <p>
-
-                    <strong>PHONE:</strong>
-
-                    Drag anywhere on the screen
-                    to move your aircraft.
-
-                </p>
-
-            </div>
-
-
-            <div class="home-footer">
-
-                SKY STRIKE • AERIAL DEFENSE
-
-            </div>
-
-        </div>
-
+    <div class="hud-stat"><small>MISSION</small><strong id="wave">01 / 30</strong></div>
+    <div class="hud-stat"><small>SCORE</small><strong id="score">0</strong></div>
+    <div class="hud-stat"><small>COINS</small><strong id="coins">0</strong></div>
+    <div class="hud-stat health-stat">
+      <small>HULL</small>
+      <div class="health-track"><div id="healthBar" class="health-fill"></div></div>
+      <strong id="lives">100%</strong>
     </div>
+    <button id="pauseButton" class="icon-button" aria-label="Pause game">Ⅱ</button>
+  </header>
 
+  <div id="missionInfo" class="mission-info hidden">
+    <strong id="missionTitle">MISSION OBJECTIVE</strong>
+    <span id="missionText">Destroy 20 enemies.</span>
+    <div class="mission-track"><div id="missionProgress"></div></div>
+  </div>
 
-    <!-- =========================
-         GAME OVER
-    ========================== -->
+  <div id="bossHUD" class="boss-hud hidden">
+    <div class="boss-title">⚠ ELITE ENEMY DETECTED</div>
+    <div class="boss-track"><div id="bossHealth"></div></div>
+  </div>
 
-    <div
-        id="gameOver"
-        class="screen hidden">
+  <div id="powerStatus" class="power-status hidden"></div>
 
-        <div class="game-over-box">
+  <div id="mobileControls" class="mobile-controls hidden">
+    <button id="specialButton" class="mobile-special">SPECIAL</button>
+    <button id="mobileShoot" class="mobile-fire">FIRE</button>
+  </div>
 
-            <div class="small-label">
-                MISSION COMPLETE
-            </div>
-
-
-            <h1>
-                MISSION OVER
-            </h1>
-
-
-            <p>
-                FINAL SCORE
-            </p>
-
-
-            <div id="finalScore">
-                0000000
-            </div>
-
-
-            <button
-                id="restartButton"
-                class="main-button">
-
-                PLAY AGAIN
-
-            </button>
-
-
-            <button
-                id="homeButton"
-                class="secondary-button">
-
-                MAIN MENU
-
-            </button>
-
-        </div>
-
+  <main id="homeScreen" class="screen">
+    <div class="home-content">
+      <div class="eyebrow"><span></span> FLIGHT SYSTEM ONLINE</div>
+      <h1>SKY<span>STRIKE</span></h1>
+      <p class="home-subtitle">THE SKY IS YOUR BATTLEFIELD.</p>
+      <p class="home-description">
+        Command your fighter, defeat enemy squadrons, collect resources
+        and conquer 30 dangerous missions.
+      </p>
+      <div class="home-stats">
+        <div><strong>30</strong><span>MISSIONS</span></div>
+        <div><strong>03</strong><span>ELITE BOSSES</span></div>
+        <div><strong>20+</strong><span>KILLS PER LEVEL</span></div>
+      </div>
+      <button id="startButton" class="primary-button">ENTER HANGAR →</button>
+      <button id="howButton" class="secondary-button">HOW TO PLAY</button>
+      <p class="saved-progress">HIGHEST MISSION COMPLETED: <span id="homeHighest">1</span></p>
     </div>
+    <div class="home-decoration">SS-30</div>
+  </main>
 
-
-    <!-- =========================
-         PAUSE
-    ========================== -->
-
-    <div
-        id="pauseScreen"
-        class="screen hidden">
-
-        <div class="game-over-box">
-
-            <h1>
-                PAUSED
-            </h1>
-
-
-            <p>
-                Mission temporarily suspended.
-            </p>
-
-
-            <button
-                id="resumeButton"
-                class="main-button">
-
-                RESUME
-
-            </button>
-
-        </div>
-
+  <section id="hangarScreen" class="screen hidden">
+    <div class="panel hangar-panel">
+      <div class="panel-heading">
+        <div><div class="eyebrow">PILOT COMMAND</div><h2>MISSION HANGAR</h2></div>
+        <button id="hangarHomeButton" class="icon-button" aria-label="Back to home">✕</button>
+      </div>
+      <div class="hangar-balance">◈ <span id="hangarCoins">0</span> COINS</div>
+      <h3>SELECT AIRCRAFT</h3>
+      <div id="aircraftList" class="aircraft-list"></div>
+      <h3>WEAPON & ARMOUR UPGRADES</h3>
+      <div id="upgradeList" class="upgrade-list"></div>
+      <h3>SELECT MISSION</h3>
+      <div id="levelGrid" class="level-grid"></div>
+      <button id="launchButton" class="primary-button launch-button">LAUNCH MISSION →</button>
+      <p id="hangarMessage" class="hangar-message">Choose your aircraft and prepare for battle.</p>
     </div>
+  </section>
 
+  <section id="instructionsScreen" class="screen hidden">
+    <div class="panel instructions-panel">
+      <div class="eyebrow">PILOT TRAINING</div>
+      <h2>HOW TO PLAY</h2>
+      <div class="instruction-row"><span>W A S D / ARROWS</span><p>Move your fighter</p></div>
+      <div class="instruction-row"><span>SPACE</span><p>Fire your weapons</p></div>
+      <div class="instruction-row"><span>E</span><p>Activate special weapon</p></div>
+      <div class="instruction-row"><span>ESC / P</span><p>Pause or resume</p></div>
+      <div class="instruction-row"><span>MOBILE</span><p>Drag to move; hold FIRE to shoot</p></div>
+      <div class="instruction-row"><span>POWER-UPS</span><p>Collect glowing drops for health, shields and stronger weapons</p></div>
+      <div class="instruction-row"><span>COINS</span><p>Earn scarce coins to unlock aircraft and upgrades</p></div>
+      <button id="instructionsBackButton" class="primary-button">BACK TO HOME</button>
+    </div>
+  </section>
 
-    <!-- =========================
-         MOBILE FIRE BUTTON
-    ========================== -->
+  <section id="pauseScreen" class="screen hidden">
+    <div class="panel small-panel">
+      <div class="eyebrow">FLIGHT SUSPENDED</div>
+      <h2>MISSION PAUSED</h2>
+      <p>Your aircraft is waiting for your command.</p>
+      <button id="resumeButton" class="primary-button">RESUME MISSION</button>
+      <button id="pauseHangarButton" class="secondary-button">RETURN TO HANGAR</button>
+    </div>
+  </section>
 
-    <button id="mobileShoot">
-        FIRE
-    </button>
+  <section id="gameOver" class="screen hidden">
+    <div class="panel small-panel">
+      <div class="eyebrow danger-text">SIGNAL LOST</div>
+      <h2 id="gameOverTitle">MISSION FAILED</h2>
+      <p id="gameOverText">Your aircraft has been destroyed.</p>
+      <div class="result-stats">
+        <div><small>FINAL SCORE</small><strong id="finalScore">0</strong></div>
+        <div><small>COINS EARNED</small><strong id="finalCoins">0</strong></div>
+      </div>
+      <button id="restartButton" class="primary-button">RETRY MISSION</button>
+      <button id="gameOverHangarButton" class="secondary-button">RETURN TO HANGAR</button>
+    </div>
+  </section>
 
+  <section id="levelCompleteScreen" class="screen hidden">
+    <div class="panel small-panel">
+      <div class="eyebrow success-text">MISSION ACCOMPLISHED</div>
+      <h2 id="completeTitle">VICTORY!</h2>
+      <p id="completeText">Enemy forces have been eliminated.</p>
+      <div class="result-stats">
+        <div><small>SCORE</small><strong id="completeScore">0</strong></div>
+        <div><small>COINS EARNED</small><strong id="completeCoins">0</strong></div>
+      </div>
+      <button id="nextMissionButton" class="primary-button">NEXT LEVEL →</button>
+      <button id="completeHangarButton" class="secondary-button">RETURN TO HANGAR</button>
+    </div>
+  </section>
 
-</div>
-
-
-<!-- =========================
-     THREE.JS + GAME
-========================== -->
-
-    <script type="module" src="game.js"></script>
-
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
