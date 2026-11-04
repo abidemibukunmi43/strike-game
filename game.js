@@ -19,6 +19,16 @@ const MAX_HEALTH = 100;
 const STORAGE = "skyStrikeSaveV2";
 
 const ENEMY_HP_PER_LEVEL = 0.25;
+
+// Faster enemies from the very first mission.
+const ENEMY_MIN_SPEED = 2.2;
+const ENEMY_MAX_SPEED = 2.8;
+const ENEMY_LEVEL_SPEED = 0.025;
+
+// Smaller fighters to preserve gameplay visibility.
+const ENEMY_MIN_SIZE = 0.52;
+const ENEMY_MAX_SIZE = 0.66;
+const MAX_ACTIVE_ENEMIES = 12;
 const BOSS_HP_MULTIPLIER = 1.8;
 const COIN_DROP_CHANCE = 0.20;
 const MIN_COIN_REWARD = 2;
@@ -35,37 +45,51 @@ const ui = {
   game: $("game"),
   hud: $("hud"),
   home: $("homeScreen"),
+  missionSelect: $("missionSelectScreen"),
   hangar: $("hangarScreen"),
   instructions: $("instructionsScreen"),
   pause: $("pauseScreen"),
   gameOver: $("gameOver"),
   complete: $("levelCompleteScreen"),
+
   missionInfo: $("missionInfo"),
   missionTitle: $("missionTitle"),
   missionText: $("missionText"),
   missionProgress: $("missionProgress"),
+
   bossHUD: $("bossHUD"),
   bossHealth: $("bossHealth"),
   powerStatus: $("powerStatus"),
   mobileControls: $("mobileControls"),
+
   wave: $("wave"),
   score: $("score"),
   coins: $("coins"),
   lives: $("lives"),
   healthBar: $("healthBar"),
+
   homeHighest: $("homeHighest"),
+
   hangarCoins: $("hangarCoins"),
   aircraftList: $("aircraftList"),
   upgradeList: $("upgradeList"),
+
   levelGrid: $("levelGrid"),
+  unlockedCount: $("unlockedCount"),
+  selectedMissionName: $("selectedMissionName"),
+  selectedMissionStatus: $("selectedMissionStatus"),
+
   launch: $("launchButton"),
   hangarMessage: $("hangarMessage"),
+
   toast: $("toast"),
+
   completeScore: $("completeScore"),
   completeCoins: $("completeCoins"),
   completeTitle: $("completeTitle"),
   completeText: $("completeText"),
   nextMissionButton: $("nextMissionButton"),
+
   finalScore: $("finalScore"),
   finalCoins: $("finalCoins"),
   gameOverText: $("gameOverText"),
@@ -240,6 +264,7 @@ function persist() {
 function showScreen(screen) {
   [
     ui.home,
+    ui.missionSelect,
     ui.hangar,
     ui.instructions,
     ui.pause,
@@ -597,28 +622,29 @@ function startMission(number) {
 
 /* ===================== ENEMIES: TOP ENTRY ONLY ===================== */
 
-function createEnemy(x, y, size = 0.85, baseHP = 1) {
+function createEnemy(x, y, size = 0.6, baseHP = 1) {
   const group = new THREE.Group();
 
   const enemyColor = level >= 20 ? 0xff527b : 0xff795f;
 
   const material = new THREE.MeshStandardMaterial({
     color: enemyColor,
-    metalness: 0.55,
-    roughness: 0.35,
+    metalness: 0.7,
+    roughness: 0.3,
     emissive: 0x8d1e39,
-    emissiveIntensity: 0.35
+    emissiveIntensity: 0.45
   });
 
-  // Medium-sized enemy body.
+  // Compact futuristic fighter body.
   const body = new THREE.Mesh(
-    new THREE.ConeGeometry(0.36, 1.0, 5),
+    new THREE.ConeGeometry(0.36, 1.0, 6),
     material
   );
 
   body.rotation.x = -Math.PI / 2;
   group.add(body);
 
+  // Sleek wings.
   const wings = new THREE.Mesh(
     new THREE.BoxGeometry(1.22, 0.11, 0.30),
     material
@@ -627,11 +653,8 @@ function createEnemy(x, y, size = 0.85, baseHP = 1) {
   wings.position.y = 0.12;
   group.add(wings);
 
-  // Small engine details make the enemy aircraft look more finished.
-  const engineMaterial = new THREE.MeshStandardMaterial({
-    color: 0x30364e,
-    metalness: 0.55,
-    roughness: 0.4
+  const engineMaterial = new THREE.MeshBasicMaterial({
+    color: 0xff593f
   });
 
   for (const side of [-1, 1]) {
@@ -649,66 +672,79 @@ function createEnemy(x, y, size = 0.85, baseHP = 1) {
 
   scene.add(group);
 
-const hp = level >= 6 ? 5 : Math.max(
-  1,
-  Math.ceil(baseHP * (1 + (level - 1) * ENEMY_HP_PER_LEVEL))
-);
+  // Preserve the existing progressive health system.
+  const hp = level >= 6
+    ? 5
+    : Math.max(
+        1,
+        Math.ceil(baseHP * (1 + (level - 1) * ENEMY_HP_PER_LEVEL))
+      );
+
   enemies.push({
     group,
     hp,
     maxHp: hp,
     size,
-    speed: random(0.85, 1.75) + Math.max(0, level - 5) * 0.035,
+
+    // Fast even at Level 1.
+    speed: random(ENEMY_MIN_SPEED, ENEMY_MAX_SPEED) +
+      (level - 1) * ENEMY_LEVEL_SPEED,
+
     phase: random(0, Math.PI * 2),
-    shoot: random(1.5, 3.2) - Math.min(level * 0.012, 0.6),
+
+    shoot: random(2.0, 3.2) -
+      Math.min(level * 0.015, 0.7)
   });
 }
 
 function spawnFormation() {
   if (!running || paused || gameEnded) return;
   if (missionProgress >= KILLS_REQUIRED) return;
-  if (enemies.length >= 18) return;
+  if (enemies.length >= MAX_ACTIVE_ENEMIES) return;
 
   const remaining = KILLS_REQUIRED - missionProgress;
 
   const count = Math.min(
     Math.floor(random(2, 4)),
     remaining,
-    18 - enemies.length
+    MAX_ACTIVE_ENEMIES - enemies.length
   );
 
   if (count <= 0) return;
 
   const width = camera.right - camera.left;
   const top = camera.top;
+
   const formation = Math.floor(Math.random() * 4);
   const baseHP = 1 + Math.floor((level - 1) / 4);
 
-  // All formations enter from ABOVE the screen.
-  // They may spread out after entering, but never spawn at the sides.
   for (let i = 0; i < count; i++) {
     const spacing = width / (count + 1);
+
     let x = camera.left + spacing * (i + 1);
 
     if (formation === 1) {
-      x += Math.sin(i * 1.25) * 1.0;
+      x += Math.sin(i * 1.25) * 0.8;
     } else if (formation === 2) {
-      x += (i - (count - 1) / 2) * 0.55;
+      x += (i - (count - 1) / 2) * 0.45;
     } else if (formation === 3) {
-      x += random(-0.7, 0.7);
+      x += random(-0.5, 0.5);
     }
 
-    x = clamp(x, camera.left + 0.9, camera.right - 0.9);
+    x = clamp(
+      x,
+      camera.left + 0.7,
+      camera.right - 0.7
+    );
 
     createEnemy(
       x,
-      top + random(0.7, 2.0) + i * 0.18,
-      random(0.76, 0.92),
+      top + random(0.5, 1.5),
+      random(ENEMY_MIN_SIZE, ENEMY_MAX_SIZE),
       baseHP
     );
   }
 }
-
 /* ===================== BOSS BATTLES ===================== */
 
 function createBoss() {
@@ -1165,28 +1201,28 @@ function updatePlayer(dt) {
 
 function updateEnemies(dt) {
   for (const enemy of [...enemies]) {
-    enemy.phase += dt * 1.0;
+    enemy.phase += dt * 1.5;
 
-    // Every enemy enters from the top and gradually descends.
-    enemy.group.position.y -= enemy.speed * 1.4 * dt;
+    // Quick downward movement from Level 1.
+    enemy.group.position.y -= enemy.speed * 1.35 * dt;
 
-    // Gentle side-to-side movement, not sudden sweeping.
-    enemy.group.position.x += Math.sin(enemy.phase) * 0.32 * dt;
+    // Smooth, limited side movement.
+    enemy.group.position.x +=
+      Math.sin(enemy.phase) * 0.55 * dt;
 
     enemy.group.position.x = clamp(
       enemy.group.position.x,
-      camera.left + 0.65,
-      camera.right - 0.65
+      camera.left + 0.55,
+      camera.right - 0.55
     );
 
     enemy.shoot -= dt;
 
     if (enemy.shoot <= 0) {
-      // Enemy shots travel mostly downward, with only a little aim.
       const aimX = clamp(
         (player.position.x - enemy.group.position.x) * 0.08,
-        -0.35,
-        0.35
+        -0.3,
+        0.3
       );
 
       createBullet(
@@ -1203,10 +1239,11 @@ function updateEnemies(dt) {
 
       enemy.shoot = Math.max(
         1.8,
-        random(2.6, 3.8) - Math.min(level * 0.012, 0.35)
+        random(2.5, 3.5) - Math.min(level * 0.015, 0.5)
       );
     }
 
+    // Collision detection.
     const distance = Math.hypot(
       enemy.group.position.x - player.position.x,
       enemy.group.position.y - player.position.y
@@ -1219,17 +1256,19 @@ function updateEnemies(dt) {
       enemies = enemies.filter(e => e !== enemy);
 
       createExplosion(position, 0xff8e68, 10);
-      takeDamage(14);
 
+      takeDamage(14);
       continue;
     }
 
+    // Remove enemies after they leave the battlefield.
     if (enemy.group.position.y < camera.bottom - 1.5) {
       removeObject(enemy.group);
       enemies = enemies.filter(e => e !== enemy);
     }
   }
 }
+
 
 /* ===================== BOSS ATTACKS ===================== */
 
@@ -1652,23 +1691,25 @@ function animate() {
 
     // Fewer enemies per wave and more time to react.
     if (
-      spawnTimer <= 0 &&
-      missionProgress < KILLS_REQUIRED &&
-      enemies.length < 18
-    ) {
-      spawnFormation();
+  spawnTimer <= 0 &&
+  missionProgress < KILLS_REQUIRED &&
+  enemies.length < MAX_ACTIVE_ENEMIES
+) {
+  spawnFormation();
 
-      spawnTimer = Math.max(
-        1.15,
-        2.1 - Math.min(level * 0.018, 0.45)
-      );
-    }
-  }
+  spawnTimer = Math.max(
+    1.15,
+    1.8 - Math.min(level * 0.012, 0.45)
+  );
+}
+}
 
   renderer.render(scene, camera);
 }
 
 /* ===================== HANGAR AND UPGRADES ===================== */
+
+/* ===================== AIRCRAFT HANGAR ===================== */
 
 function updateHangar() {
   ui.hangarCoins.textContent = save.coins;
@@ -1683,12 +1724,16 @@ function updateHangar() {
     const selected = save.selectedAircraft === jet.id;
 
     const card = document.createElement("article");
-    card.className = "aircraft-card" + (selected ? " selected" : "");
+
+    card.className =
+      "aircraft-card" + (selected ? " selected" : "");
 
     const symbol = document.createElement("div");
+
     symbol.className = "aircraft-symbol";
     symbol.textContent = jet.icon;
-    symbol.style.color = "#" + jet.color.toString(16).padStart(6, "0");
+    symbol.style.color =
+      "#" + jet.color.toString(16).padStart(6, "0");
 
     const info = document.createElement("div");
 
@@ -1696,6 +1741,7 @@ function updateHangar() {
     title.textContent = jet.name;
 
     const description = document.createElement("p");
+
     description.textContent =
       `${jet.description} Speed ×${jet.speed} · Damage ×${jet.damage}`;
 
@@ -1706,14 +1752,19 @@ function updateHangar() {
     if (selected) {
       button.textContent = "SELECTED";
       button.disabled = true;
+
     } else if (unlocked) {
       button.textContent = "SELECT";
 
       button.addEventListener("click", () => {
         save.selectedAircraft = jet.id;
+
         persist();
         updateHangar();
+
+        showToast(`${jet.name} SELECTED`);
       });
+
     } else {
       button.textContent = `◈ ${jet.cost}`;
 
@@ -1735,8 +1786,11 @@ function updateHangar() {
     }
 
     card.append(symbol, info, button);
+
     ui.aircraftList.appendChild(card);
   });
+
+  /* UPGRADES */
 
   ui.upgradeList.innerHTML = "";
 
@@ -1745,12 +1799,15 @@ function updateHangar() {
     const price = item.baseCost * (current + 1);
 
     const card = document.createElement("article");
+
     card.className = "upgrade-card";
 
     const title = document.createElement("strong");
+
     title.textContent = `${item.icon} ${item.name}`;
 
     const description = document.createElement("p");
+
     description.textContent =
       `${item.description} Level ${current}/${item.max}`;
 
@@ -1759,6 +1816,7 @@ function updateHangar() {
     if (current >= item.max) {
       button.textContent = "MAX LEVEL";
       button.disabled = true;
+
     } else {
       button.textContent = `UPGRADE · ◈ ${price}`;
 
@@ -1779,45 +1837,85 @@ function updateHangar() {
     }
 
     card.append(title, description, button);
+
     ui.upgradeList.appendChild(card);
   });
+}
 
+/* ===================== MISSION SELECT PAGE ===================== */
+
+function updateMissionSelect() {
   ui.levelGrid.innerHTML = "";
 
+  const highest = clamp(
+    save.highestLevel,
+    1,
+    MAX_LEVEL
+  );
+
+  ui.unlockedCount.textContent =
+    `${highest} / ${MAX_LEVEL} UNLOCKED`;
+
   for (let i = 1; i <= MAX_LEVEL; i++) {
+    const unlocked = i <= highest;
+    const selected = i === save.selectedLevel;
+    const bossMission = isBossLevel(i);
+
     const button = document.createElement("button");
-    const unlocked = i <= save.highestLevel;
 
     button.className = "level-button";
 
     if (!unlocked) button.classList.add("locked");
-    if (i === save.selectedLevel) button.classList.add("selected");
-    if (isBossLevel(i)) button.classList.add("boss-level");
+    if (selected) button.classList.add("selected");
+    if (bossMission) button.classList.add("boss-level");
 
     button.textContent = unlocked ? i : "🔒";
-    button.title = isBossLevel(i)
-      ? `Level ${i} — Boss battle`
-      : `Level ${i}`;
+
+    button.title = bossMission
+      ? `MISSION ${i} — BOSS BATTLE`
+      : `MISSION ${i}`;
 
     button.disabled = !unlocked;
 
     if (unlocked) {
       button.addEventListener("click", () => {
         save.selectedLevel = i;
+
         persist();
-        updateHangar();
+        updateMissionSelect();
       });
     }
 
     ui.levelGrid.appendChild(button);
   }
 
+  const selected = save.selectedLevel;
+  const isUnlocked = selected <= highest;
+
+  ui.selectedMissionName.textContent =
+    `MISSION ${String(selected).padStart(2, "0")}`;
+
+  if (!isUnlocked) {
+    ui.selectedMissionStatus.textContent = "MISSION LOCKED";
+  } else if (isBossLevel(selected)) {
+    ui.selectedMissionStatus.textContent = "BOSS BATTLE · READY";
+  } else {
+    ui.selectedMissionStatus.textContent = "READY FOR DEPLOYMENT";
+  }
+
+  ui.launch.disabled = !isUnlocked;
+
+  ui.launch.textContent = isBossLevel(selected)
+    ? `LAUNCH BOSS MISSION ${selected} →`
+    : `LAUNCH MISSION ${selected} →`;
+}
+
   ui.launch.textContent = isBossLevel(save.selectedLevel)
     ? `LAUNCH BOSS LEVEL ${save.selectedLevel} →`
     : `LAUNCH LEVEL ${save.selectedLevel} →`;
 
   updateHomeProgress();
-}
+
 
 /* ===================== INPUTS ===================== */
 
@@ -1891,10 +1989,16 @@ window.addEventListener("pointercancel", () => pointerDown = false);
 
 /* ===================== BUTTONS ===================== */
 
+/* ===================== BUTTONS AND NAVIGATION ===================== */
+
+// HOME → MISSION SELECT
+
 $("startButton").addEventListener("click", () => {
-  updateHangar();
-  showScreen(ui.hangar);
+  updateMissionSelect();
+  showScreen(ui.missionSelect);
 });
+
+// HOME → HOW TO PLAY
 
 $("howButton").addEventListener("click", () => {
   showScreen(ui.instructions);
@@ -1904,13 +2008,62 @@ $("instructionsBackButton").addEventListener("click", () => {
   showScreen(ui.home);
 });
 
-$("hangarHomeButton").addEventListener("click", () => {
+// MISSION SELECT → HOME
+
+$("missionBackButton").addEventListener("click", () => {
   showScreen(ui.home);
 });
 
+$("missionHomeButton").addEventListener("click", () => {
+  showScreen(ui.home);
+});
+
+// MISSION SELECT → HANGAR
+
+$("missionHangarButton").addEventListener("click", () => {
+  updateHangar();
+  showScreen(ui.hangar);
+});
+
+// HANGAR → MISSION SELECT
+
+$("hangarHomeButton").addEventListener("click", () => {
+  updateMissionSelect();
+  showScreen(ui.missionSelect);
+});
+
+$("hangarMissionButton").addEventListener("click", () => {
+  updateMissionSelect();
+  showScreen(ui.missionSelect);
+});
+function togglePause() {
+  if (gameEnded) return;
+
+  if (paused) {
+    // Resume the game
+    paused = false;
+    running = true;
+    showScreen(null);
+  } else {
+    // Pause the game
+    paused = true;
+    running = false;
+    showScreen(ui.pause);
+  }
+}
+
+// LAUNCH SELECTED MISSION
+
 ui.launch.addEventListener("click", () => {
+  if (save.selectedLevel > save.highestLevel) {
+    showToast("MISSION LOCKED!");
+    return;
+  }
+
   startMission(save.selectedLevel);
 });
+
+// PAUSE
 
 $("pauseButton").addEventListener("click", togglePause);
 
@@ -1923,9 +2076,12 @@ $("resumeButton").addEventListener("click", () => {
   showScreen(null);
 });
 
+// PAUSE → HANGAR
+
 $("pauseHangarButton").addEventListener("click", () => {
   paused = false;
   running = false;
+
   pointerDown = false;
   firingTouch = false;
 
@@ -1938,40 +2094,55 @@ $("pauseHangarButton").addEventListener("click", () => {
   showScreen(ui.hangar);
 });
 
+// RETRY CURRENT MISSION
+
 $("restartButton").addEventListener("click", () => {
   startMission(level);
 });
 
+// GAME OVER → HANGAR
+
 $("gameOverHangarButton").addEventListener("click", () => {
   ui.hud.classList.add("hidden");
   ui.missionInfo.classList.add("hidden");
+  ui.bossHUD.classList.add("hidden");
+  ui.mobileControls.classList.add("hidden");
 
   updateHangar();
   showScreen(ui.hangar);
 });
 
+// LEVEL COMPLETE → HANGAR
+
 $("completeHangarButton").addEventListener("click", () => {
   clearInterval(countdownTimer);
+
   countdownActive = false;
 
   ui.hud.classList.add("hidden");
   ui.missionInfo.classList.add("hidden");
   ui.bossHUD.classList.add("hidden");
+  ui.mobileControls.classList.add("hidden");
 
   updateHangar();
   showScreen(ui.hangar);
 });
 
+// NEXT MISSION
+
 $("nextMissionButton").addEventListener("click", () => {
   clearInterval(countdownTimer);
+
   countdownActive = false;
 
   if (level >= MAX_LEVEL) {
     save.selectedLevel = 1;
+
     persist();
 
     ui.hud.classList.add("hidden");
     ui.missionInfo.classList.add("hidden");
+    ui.bossHUD.classList.add("hidden");
 
     updateHangar();
     showScreen(ui.hangar);
@@ -1979,46 +2150,20 @@ $("nextMissionButton").addEventListener("click", () => {
     return;
   }
 
-  save.selectedLevel = level + 1;
+  save.selectedLevel = level + 1; 
+
   persist();
 
   startMission(save.selectedLevel);
 });
-
-/* ===================== MOBILE SHOOTING ===================== */
-
-$("mobileShoot").addEventListener("pointerdown", event => {
-  event.preventDefault();
-
-  firingTouch = true;
-
-  $("mobileShoot").setPointerCapture?.(event.pointerId);
-});
-
-["pointerup", "pointercancel", "pointerleave"].forEach(name => {
-  $("mobileShoot").addEventListener(name, event => {
-    event.preventDefault();
-    firingTouch = false;
-  });
-});
-
-$("specialButton").addEventListener("pointerdown", event => {
-  event.preventDefault();
-  activateSpecial();
-});
-
-function togglePause() {
-  if (!running || gameEnded) return;
-
-  paused = !paused;
-
-  showScreen(paused ? ui.pause : null);
-}
-
 /* ===================== STARTUP ===================== */
-
 updateHomeProgress();
+
 updateHangar();
+updateMissionSelect();
+
 showScreen(ui.home);
 
-console.log("Sky Strike Professional Edition loaded successfully.");
+console.log(
+  "Sky Strike Professional Combat Edition — 55 Missions Loaded Successfully."
+);

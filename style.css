@@ -1547,3 +1547,1432 @@ button:disabled {
     font-size: 17px;
   }
 }
+
+
+/* =========================================================
+   SKY STRIKE — SPACE COMBAT VISUAL UPGRADE
+   Append this block at the VERY END of style.css
+========================================================= */
+
+:root {
+  --bg: #050914;
+  --panel: #0b1425;
+  --panel-light: #111f35;
+  --olive: #1764a5;
+  --olive-light: #258bd4;
+  --gold: #48baff;
+  --gold-light: #9cdeff;
+  --ivory: #f0f7ff;
+  --text: #dceaff;
+  --muted: #8299b5;
+  --red: #ff536b;
+  --green: #4ce0bd;
+  --border: rgba(76, 174, 255, 0.2);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* SPACE BACKGROUND */
+
+#game {
+  background:
+    radial-gradient(ellipse at 50% 45%, #142d50 0%, #081426 48%, #02050d 100%);
+}
+
+.screen {
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(27, 105, 177, .18), transparent 55%),
+    linear-gradient(rgba(3, 8, 19, .88), rgba(3, 8, 19, .94));
+}
+
+.panel,
+.hangar-panel {
+  border: 1px solid rgba(66, 169, 255, .25);
+  background: linear-gradient(145deg, #101f36, #07101f 78%);
+  box-shadow: 0 20px 65px rgba(0, 0, 0, .55);
+}
+
+.panel::before {
+  background: linear-gradient(90deg, transparent, #168bdf, #8cddff, #168bdf, transparent);
+}
+
+.panel h2,
+.home-content h1 {
+  color: #eff8ff;
+  text-shadow: 0 0 25px rgba(43, 160, 255, .2);
+}
+
+.panel h3 {
+  color: #77caff;
+  border-color: rgba(72, 186, 255, .2);
+}
+
+/* HOME SCREEN */
+
+#homeScreen {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(20, 112, 204, .22), transparent 52%),
+    linear-gradient(145deg, #030713, #0b1b31 52%, #02050d);
+}
+
+.home-content h1 span {
+  color: #56bdff;
+}
+
+.eyebrow {
+  color: #76ccff;
+}
+
+.eyebrow span {
+  background: #48e5c0;
+  box-shadow: 0 0 12px #48e5c0;
+}
+
+.home-subtitle {
+  color: #b4dfff;
+}
+
+.home-stats > div {
+  border-color: rgba(72, 186, 255, .22);
+  background: rgba(24, 89, 145, .12);
+}
+
+.home-stats strong,
+.saved-progress span {
+  color: #78ceff;
+}
+
+.home-decoration {
+  color: rgba(72, 186, 255, .1);
+}
+
+/* BUTTONS */
+
+.primary-button {
+  color: #04101c;
+  background: linear-gradient(110deg, #168bdf, #8cddff);
+  box-shadow: 0 5px 22px rgba(27, 145, 235, .2);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #49b6ff, #c0edff);
+  box-shadow: 0 8px 28px rgba(27, 145, 235, .35);
+}
+
+.secondary-button {
+  border-color: rgba(72, 186, 255, .3);
+  color: #dceeff;
+  background: rgba(35, 113, 177, .1);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: #56bdff;
+  background: rgba(35, 113, 177, .2);
+}
+
+/* HANGAR AND AIRCRAFT */
+
+.aircraft-card,
+.upgrade-card {
+  border-color: rgba(72, 186, 255, .17);
+  background: linear-gradient(145deg, #142943, #0a1729);
+}
+
+.aircraft-card::before,
+.upgrade-card::before {
+  background: #269de9;
+}
+
+.aircraft-card.selected {
+  border-color: #65c6ff;
+  background: linear-gradient(145deg, #173b5c, #10233b);
+  box-shadow: inset 0 0 25px rgba(40, 157, 235, .1);
+}
+
+.aircraft-symbol {
+  border-color: rgba(72, 186, 255, .35);
+  color: #8bd6ff;
+  background: rgba(30, 130, 205, .14);
+}
+
+.aircraft-card button,
+.upgrade-card button {
+  border-color: rgba(72, 186, 255, .3);
+  color: #8bd6ff;
+  background: rgba(35, 133, 205, .12);
+}
+
+.aircraft-card button:hover:not(:disabled),
+.upgrade-card button:hover:not(:disabled) {
+  border-color: #8bd6ff;
+  color: #061321;
+  background: #8bd6ff;
+}
+
+/* MISSION GRID */
+
+.hangar-panel h3:has(+ .level-grid) {
+  border-color: rgba(72, 186, 255, .25);
+  color: #8bd6ff;
+  background: #10233b;
+}
+
+.hangar-panel h3:has(+ .level-grid)::after {
+  background: #39aaff;
+}
+
+.level-grid {
+  border-color: rgba(72, 186, 255, .2);
+  background:
+    linear-gradient(rgba(10, 29, 51, .97), rgba(5, 15, 29, .98)),
+    repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(72, 186, 255, .04) 19px, transparent 20px);
+}
+
+.level-button {
+  border-color: rgba(72, 186, 255, .22);
+  color: #dceeff;
+  background: linear-gradient(145deg, #173653, #0b1c30);
+}
+
+.level-button:hover:not(:disabled) {
+  border-color: #8bd6ff;
+  color: #fff;
+  background: #1c527c;
+}
+
+.level-button.selected {
+  border-color: #a8e4ff;
+  color: #04101c;
+  background: linear-gradient(145deg, #b1e8ff, #299be5);
+  box-shadow: 0 0 18px rgba(52, 170, 255, .3);
+}
+
+.level-button.locked {
+  color: #53677d;
+  background: #091321;
+}
+
+.level-button.boss-level {
+  border-color: rgba(255, 83, 107, .55);
+  color: #ff9aaa;
+  background: linear-gradient(145deg, #48202e, #24131f);
+}
+
+.level-button.boss-level.selected {
+  border-color: #ff9aaa;
+  color: #210711;
+  background: linear-gradient(145deg, #ffb0bc, #e54b68);
+}
+
+/* =========================================================
+   COMPACT GAME HUD
+========================================================= */
+
+#hud {
+  min-height: 58px;
+  gap: clamp(8px, 1.5vw, 19px);
+  padding: 7px clamp(10px, 2vw, 24px);
+  border-bottom: 1px solid rgba(72, 186, 255, .25);
+  background: linear-gradient(180deg, rgba(3, 10, 22, .96), rgba(5, 15, 29, .78));
+  backdrop-filter: blur(10px);
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-color: rgba(72, 186, 255, .4);
+  color: #8bd6ff;
+  background: rgba(24, 125, 200, .15);
+}
+
+.hud-brand strong {
+  color: #eff8ff;
+}
+
+.hud-brand small {
+  color: #6f9cbd;
+}
+
+.hud-stat {
+  gap: 2px;
+}
+
+.hud-stat > small {
+  color: #799bb9;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.hud-stat > strong {
+  color: #e7f5ff;
+  font-size: 17px;
+}
+
+.health-stat > strong {
+  color: #53e2bd;
+}
+
+.health-track {
+  height: 5px;
+  background: rgba(255, 255, 255, .12);
+}
+
+.health-fill {
+  background: linear-gradient(90deg, #1ba77e, #57f0c0);
+}
+
+#pauseButton {
+  border-color: rgba(72, 186, 255, .35);
+  color: #8bd6ff;
+  background: rgba(20, 88, 140, .18);
+}
+
+/* SMALL MISSION OBJECTIVE */
+
+.mission-info {
+  top: 68px;
+  width: min(250px, calc(100% - 24px));
+  padding: 7px 11px;
+  border-color: rgba(72, 186, 255, .25);
+  border-radius: 6px;
+  background: rgba(4, 14, 28, .78);
+  backdrop-filter: blur(8px);
+}
+
+.mission-info strong {
+  color: #8bd6ff;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.mission-info span {
+  margin: 3px 0 5px;
+  color: #c0d9ee;
+  font-size: 9px;
+}
+
+.mission-track {
+  height: 3px;
+  background: rgba(255, 255, 255, .12);
+}
+
+#missionProgress {
+  background: linear-gradient(90deg, #168bdf, #8cddff);
+}
+
+/* BOSS ALERT — COMPACT */
+
+.boss-hud {
+  top: 112px;
+  width: min(300px, calc(100% - 30px));
+  padding: 7px 11px;
+  border-color: rgba(255, 83, 107, .5);
+  border-radius: 6px;
+  background: rgba(34, 8, 19, .82);
+  backdrop-filter: blur(8px);
+}
+
+.boss-title {
+  margin-bottom: 5px;
+  color: #ff9aaa;
+  font-size: 12px;
+}
+
+.boss-track {
+  height: 5px;
+  background: rgba(255, 83, 107, .2);
+}
+
+#bossHealth {
+  background: linear-gradient(90deg, #c6284b, #ff8293);
+}
+
+/* POWER-UP STATUS */
+
+.power-status {
+  top: 151px;
+  padding: 5px 11px;
+  border-color: rgba(72, 186, 255, .35);
+  border-radius: 5px;
+  color: #a6e1ff;
+  background: rgba(4, 19, 37, .85);
+  font-size: 12px;
+}
+
+/* TOAST */
+
+.toast {
+  border-color: rgba(72, 186, 255, .5);
+  color: #a6e1ff;
+  background: rgba(4, 13, 27, .96);
+}
+
+/* MOBILE CONTROLS */
+
+.mobile-controls {
+  bottom: max(13px, env(safe-area-inset-bottom));
+  padding: 0 18px;
+}
+
+.mobile-controls button {
+  width: 65px;
+  height: 65px;
+}
+
+.mobile-fire {
+  border-color: rgba(255, 83, 107, .9);
+  background: radial-gradient(circle, rgba(193, 44, 69, .8), rgba(39, 9, 20, .96));
+  box-shadow: 0 0 22px rgba(255, 83, 107, .2);
+}
+
+.mobile-special {
+  border-color: rgba(72, 186, 255, .9);
+  color: #a6e1ff;
+  background: radial-gradient(circle, rgba(27, 119, 190, .75), rgba(4, 20, 39, .97));
+  box-shadow: 0 0 22px rgba(72, 186, 255, .2);
+}
+
+/* RESULTS */
+
+.result-stats > div {
+  border-color: rgba(72, 186, 255, .2);
+  background: rgba(25, 91, 145, .1);
+}
+
+.result-stats strong {
+  color: #8bd6ff;
+}
+
+.success-text {
+  color: #53e2bd;
+}
+
+.danger-text {
+  color: #ff7185;
+}
+
+/* =========================================================
+   RESPONSIVE HUD — SMALL SCREENS
+========================================================= */
+
+@media (max-width: 800px) {
+  #hud {
+    min-height: 54px;
+    gap: 9px;
+    padding: 6px 10px;
+  }
+
+  .hud-brand strong {
+    font-size: 13px;
+  }
+
+  .hud-stat {
+    min-width: 43px;
+  }
+
+  .health-stat {
+    min-width: 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  #hud {
+    min-height: 49px;
+    gap: 7px;
+    padding: 5px 8px;
+  }
+
+  .brand-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 15px;
+  }
+
+  .hud-brand {
+    gap: 5px;
+  }
+
+  .hud-brand strong {
+    font-size: 10px;
+    letter-spacing: .4px;
+  }
+
+  .hud-brand small {
+    font-size: 7px;
+    letter-spacing: .6px;
+  }
+
+  .hud-stat {
+    min-width: 31px;
+    gap: 2px;
+  }
+
+  .hud-stat > small {
+    font-size: 8px;
+    letter-spacing: .3px;
+  }
+
+  .hud-stat > strong {
+    font-size: 13px;
+  }
+
+  .health-stat {
+    min-width: 49px;
+  }
+
+  .health-stat > strong {
+    font-size: 10px;
+  }
+
+  #pauseButton {
+    width: 29px;
+    height: 29px;
+    font-size: 13px;
+  }
+
+  .mission-info {
+    top: 55px;
+    width: min(220px, calc(100% - 24px));
+    padding: 6px 9px;
+  }
+
+  .mission-info strong {
+    font-size: 10px;
+  }
+
+  .mission-info span {
+    font-size: 8px;
+    margin: 2px 0 4px;
+  }
+
+  .boss-hud {
+    top: 99px;
+    width: min(250px, calc(100% - 30px));
+    padding: 6px 9px;
+  }
+
+  .boss-title {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .power-status {
+    top: 137px;
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+
+  .mobile-controls {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 0 13px;
+  }
+
+  .mobile-controls button {
+    width: 58px;
+    height: 58px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hud-brand {
+    display: none;
+  }
+
+  #hud {
+    justify-content: space-between;
+  }
+
+  .hud-stat {
+    min-width: 34px;
+  }
+
+  .health-stat {
+    min-width: 53px;
+  }
+}
+
+/* LANDSCAPE PHONES */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #hud {
+    min-height: 43px;
+    padding: 4px 10px;
+  }
+
+  .mission-info {
+    top: 49px;
+    left: 12px;
+    width: 190px;
+    transform: none;
+  }
+
+  .boss-hud {
+    top: 49px;
+    right: 12px;
+    left: auto;
+    width: 210px;
+    transform: none;
+  }
+
+  .power-status {
+    top: 105px;
+  }
+
+  .mobile-controls {
+    bottom: 8px;
+  }
+
+  .mobile-controls button {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+
+/* =========================================================
+   SKY STRIKE — FINAL GAMEPLAY SPACE OPTIMIZATION
+   Compact HUD • Clear battlefield • Responsive controls
+========================================================= */
+
+/* Keep the actual battlefield visible */
+#game {
+  z-index: 0;
+}
+
+/* Slim top HUD */
+#hud {
+  min-height: 48px;
+  padding: 5px 14px;
+  gap: clamp(7px, 1.3vw, 17px);
+  background: linear-gradient(
+    180deg,
+    rgba(3, 9, 20, 0.94),
+    rgba(3, 9, 20, 0.68)
+  );
+}
+
+/* Smaller branding */
+.brand-icon {
+  width: 29px;
+  height: 29px;
+  font-size: 16px;
+}
+
+.hud-brand {
+  gap: 7px;
+}
+
+.hud-brand strong {
+  font-size: 13px;
+}
+
+.hud-brand small {
+  font-size: 8px;
+}
+
+/* Smaller score, coins and health */
+.hud-stat {
+  gap: 1px;
+  min-width: 44px;
+}
+
+.hud-stat > small {
+  font-size: 9px;
+}
+
+.hud-stat > strong {
+  font-size: 15px;
+}
+
+.health-stat {
+  min-width: 65px;
+}
+
+.health-stat > strong {
+  font-size: 12px;
+}
+
+.health-track {
+  height: 4px;
+}
+
+#pauseButton {
+  width: 30px;
+  height: 30px;
+}
+
+/* Mission indicator: small and out of the centre */
+.mission-info {
+  top: 56px;
+  left: 12px;
+  width: 185px;
+  padding: 6px 9px;
+  transform: none;
+  border-radius: 4px;
+  background: rgba(4, 13, 27, 0.72);
+  pointer-events: none;
+}
+
+.mission-info strong {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+
+.mission-info span {
+  margin: 2px 0 4px;
+  font-size: 8px;
+}
+
+.mission-track {
+  height: 3px;
+}
+
+/* Boss health: compact, positioned on the right */
+.boss-hud {
+  top: 56px;
+  right: 12px;
+  left: auto;
+  width: 190px;
+  padding: 6px 9px;
+  transform: none;
+  border-radius: 4px;
+  background: rgba(34, 8, 19, 0.76);
+  pointer-events: none;
+}
+
+.boss-title {
+  margin-bottom: 4px;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.boss-track {
+  height: 4px;
+}
+
+/* Power-up indicator: below the mission indicator */
+.power-status {
+  top: 103px;
+  left: 12px;
+  width: auto;
+  max-width: 185px;
+  padding: 4px 8px;
+  transform: none;
+  border-radius: 4px;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+/* Toast notifications should not dominate the screen */
+.toast {
+  top: 42%;
+  max-width: min(300px, calc(100% - 30px));
+  padding: 9px 13px;
+  font-size: 12px;
+  letter-spacing: 0.7px;
+}
+
+/* Mobile controls: smaller footprint */
+.mobile-controls {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  padding: 0 13px;
+}
+
+.mobile-controls button {
+  width: 55px;
+  height: 55px;
+  font-size: 11px;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  #hud {
+    min-height: 45px;
+    gap: 7px;
+    padding: 4px 9px;
+  }
+
+  .hud-stat {
+    min-width: 38px;
+  }
+
+  .health-stat {
+    min-width: 57px;
+  }
+
+  .mission-info {
+    top: 51px;
+    width: 165px;
+  }
+
+  .boss-hud {
+    top: 51px;
+    width: 170px;
+  }
+
+  .power-status {
+    top: 96px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  #hud {
+    min-height: 43px;
+    gap: 5px;
+    padding: 4px 7px;
+  }
+
+  .hud-brand {
+    gap: 4px;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+
+  .hud-brand strong {
+    font-size: 9px;
+  }
+
+  .hud-brand small {
+    font-size: 6px;
+  }
+
+  .hud-stat {
+    min-width: 29px;
+  }
+
+  .hud-stat > small {
+    font-size: 7px;
+  }
+
+  .hud-stat > strong {
+    font-size: 12px;
+  }
+
+  .health-stat {
+    min-width: 45px;
+  }
+
+  .health-stat > strong {
+    font-size: 9px;
+  }
+
+  #pauseButton {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .mission-info {
+    top: 48px;
+    left: 7px;
+    width: 145px;
+    padding: 5px 7px;
+  }
+
+  .mission-info strong {
+    font-size: 9px;
+  }
+
+  .mission-info span {
+    font-size: 7px;
+  }
+
+  .boss-hud {
+    top: 48px;
+    right: 7px;
+    width: 145px;
+    padding: 5px 7px;
+  }
+
+  .boss-title {
+    font-size: 9px;
+  }
+
+  .power-status {
+    top: 88px;
+    left: 7px;
+    max-width: 145px;
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .mobile-controls {
+    bottom: max(9px, env(safe-area-inset-bottom));
+    padding: 0 10px;
+  }
+
+  .mobile-controls button {
+    width: 49px;
+    height: 49px;
+    font-size: 10px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .hud-brand {
+    display: none;
+  }
+
+  #hud {
+    justify-content: space-between;
+  }
+
+  .hud-stat {
+    min-width: 31px;
+  }
+
+  .health-stat {
+    min-width: 48px;
+  }
+
+  .mission-info,
+  .boss-hud {
+    width: 132px;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  #hud {
+    min-height: 38px;
+    padding: 3px 9px;
+  }
+
+  .mission-info {
+    top: 43px;
+    left: 8px;
+    width: 150px;
+  }
+
+  .boss-hud {
+    top: 43px;
+    right: 8px;
+    left: auto;
+    width: 155px;
+  }
+
+  .power-status {
+    top: 89px;
+    left: 8px;
+  }
+
+  .mobile-controls {
+    bottom: 5px;
+  }
+
+  .mobile-controls button {
+    width: 43px;
+    height: 43px;
+  }
+}
+
+/* =========================================================
+   SKY STRIKE — NAVY GREEN AEROSPACE EDITION
+   Deep Navy • Forest Green • Emerald • Mint
+========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #071713;
+  --panel: #0b211a;
+  --panel-light: #123126;
+
+  --olive: #176b4b;
+  --olive-light: #219568;
+
+  --gold: #19a875;
+  --gold-light: #8ae6bd;
+
+  --ivory: #e8f5ee;
+  --text: #d9eee3;
+  --muted: #86a99a;
+
+  --red: #ed6575;
+  --green: #48d69a;
+
+  --border: rgba(75, 207, 148, 0.22);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* SPACE BACKGROUND */
+
+#game {
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      #174b37 0%,
+      #0a261d 48%,
+      #020b08 100%);
+}
+
+.screen {
+  background:
+    radial-gradient(ellipse at 50% 15%,
+      rgba(30, 150, 99, .18),
+      transparent 55%),
+    linear-gradient(rgba(3, 14, 10, .88), rgba(3, 12, 9, .95));
+}
+
+.panel,
+.hangar-panel {
+  border-color: rgba(64, 190, 130, .28);
+  background: linear-gradient(145deg, #123126, #071a13 78%);
+  box-shadow: 0 20px 65px rgba(0, 0, 0, .55);
+}
+
+.panel::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #168b5d,
+    #8ae6bd,
+    #168b5d,
+    transparent
+  );
+}
+
+.panel h2,
+.home-content h1 {
+  color: #e8f5ee;
+  text-shadow: 0 0 25px rgba(42, 194, 126, .16);
+}
+
+.panel h3 {
+  color: #75dca9;
+  border-color: rgba(75, 207, 148, .2);
+}
+
+/* HOME SCREEN */
+
+#homeScreen {
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(24, 135, 87, .23),
+      transparent 52%),
+    linear-gradient(145deg, #030d09, #102b20 52%, #020906);
+}
+
+#homeScreen::before,
+#homeScreen::after {
+  border-color: rgba(75, 207, 148, .13);
+}
+
+#homeScreen::before {
+  box-shadow: inset 0 0 80px rgba(75, 207, 148, .035);
+}
+
+.home-content h1 span {
+  color: #39c98a;
+}
+
+.eyebrow {
+  color: #79dca9;
+}
+
+.eyebrow span {
+  background: #48e6a0;
+  box-shadow: 0 0 12px #48e6a0;
+}
+
+.home-subtitle {
+  color: #b5e7ce;
+}
+
+.home-stats > div {
+  border-color: rgba(75, 207, 148, .22);
+  background: rgba(24, 110, 75, .13);
+}
+
+.home-stats strong,
+.saved-progress span {
+  color: #8ae6bd;
+}
+
+.home-decoration {
+  color: rgba(75, 207, 148, .09);
+}
+
+/* BUTTONS */
+
+.primary-button {
+  color: #03150d;
+  background: linear-gradient(110deg, #168b5d, #8ae6bd);
+  box-shadow: 0 5px 22px rgba(27, 166, 105, .2);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #35c98b, #b1f5d4);
+  box-shadow: 0 8px 28px rgba(27, 166, 105, .35);
+}
+
+.secondary-button {
+  border-color: rgba(75, 207, 148, .3);
+  color: #d9eee3;
+  background: rgba(25, 117, 78, .12);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: #48d69a;
+  background: rgba(25, 117, 78, .23);
+}
+
+button:focus-visible {
+  outline-color: #8ae6bd;
+}
+
+/* HANGAR */
+
+.hangar-panel {
+  background: linear-gradient(145deg, #123126, #071a13 78%);
+}
+
+.icon-button {
+  border-color: rgba(75, 207, 148, .3);
+  color: #8ae6bd;
+  background: rgba(25, 117, 78, .12);
+}
+
+.icon-button:hover {
+  border-color: #48d69a;
+  color: #e8f5ee;
+  background: rgba(25, 117, 78, .22);
+}
+
+.hangar-balance {
+  border-color: rgba(75, 207, 148, .35);
+  color: #8ae6bd;
+  background: rgba(25, 117, 78, .12);
+}
+
+/* AIRCRAFT AND UPGRADES */
+
+.aircraft-card,
+.upgrade-card {
+  border-color: rgba(75, 207, 148, .19);
+  background: linear-gradient(145deg, #183c2d, #0a2118);
+}
+
+.aircraft-card::before,
+.upgrade-card::before {
+  background: #28b77b;
+}
+
+.aircraft-card:hover,
+.upgrade-card:hover {
+  border-color: rgba(75, 207, 148, .65);
+}
+
+.aircraft-card.selected {
+  border-color: #65e0a7;
+  background: linear-gradient(145deg, #20543d, #103123);
+  box-shadow: inset 0 0 25px rgba(40, 183, 123, .1);
+}
+
+.aircraft-card.selected::before {
+  background: #a4f3ca;
+}
+
+.aircraft-symbol {
+  border-color: rgba(75, 207, 148, .35);
+  color: #8ae6bd;
+  background: rgba(30, 145, 93, .15);
+}
+
+.aircraft-card strong,
+.upgrade-card strong {
+  color: #e8f5ee;
+}
+
+.aircraft-card p,
+.upgrade-card p {
+  color: #a0c0ae;
+}
+
+.aircraft-card button,
+.upgrade-card button {
+  border-color: rgba(75, 207, 148, .35);
+  color: #8ae6bd;
+  background: rgba(25, 117, 78, .12);
+}
+
+.aircraft-card button:hover:not(:disabled),
+.upgrade-card button:hover:not(:disabled) {
+  border-color: #8ae6bd;
+  color: #03150d;
+  background: #8ae6bd;
+}
+
+.aircraft-card button:disabled,
+.upgrade-card button:disabled {
+  color: #718b7c;
+  background: rgba(255, 255, 255, .025);
+}
+
+/* MISSION SELECTION */
+
+.hangar-panel h3:has(+ .level-grid) {
+  border-color: rgba(75, 207, 148, .25);
+  color: #8ae6bd;
+  background: #123126;
+}
+
+.hangar-panel h3:has(+ .level-grid)::after {
+  background: #39c98a;
+}
+
+.level-grid {
+  border-color: rgba(75, 207, 148, .23);
+  background:
+    linear-gradient(rgba(13, 43, 30, .97), rgba(5, 20, 13, .98)),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 18px,
+      rgba(75, 207, 148, .04) 19px,
+      transparent 20px
+    );
+}
+
+.level-button {
+  border-color: rgba(75, 207, 148, .25);
+  color: #d9eee3;
+  background: linear-gradient(145deg, #20503a, #102b1e);
+}
+
+.level-button:hover:not(:disabled) {
+  border-color: #8ae6bd;
+  color: #fff;
+  background: #236c4b;
+}
+
+.level-button.selected {
+  border-color: #b1f5d4;
+  color: #03150d;
+  background: linear-gradient(145deg, #b1f5d4, #32b77b);
+  box-shadow: 0 0 18px rgba(52, 201, 138, .3);
+}
+
+.level-button.locked {
+  border-color: rgba(255, 255, 255, .06);
+  color: #61786a;
+  background: #0b1b13;
+}
+
+.level-button.boss-level {
+  border-color: rgba(237, 101, 117, .6);
+  color: #ff9eaa;
+  background: linear-gradient(145deg, #48202c, #24131a);
+}
+
+.level-button.boss-level.selected {
+  border-color: #ffb1bc;
+  color: #210711;
+  background: linear-gradient(145deg, #ffb1bc, #df526d);
+}
+
+/* MISSION MESSAGE */
+
+.hangar-message {
+  color: #a0c0ae;
+  border-color: rgba(75, 207, 148, .15);
+}
+
+/* INSTRUCTIONS */
+
+.instruction-row {
+  border-color: rgba(75, 207, 148, .18);
+}
+
+.instruction-row span {
+  color: #8ae6bd;
+}
+
+/* GAME HUD */
+
+#hud {
+  border-bottom-color: rgba(75, 207, 148, .25);
+  background: linear-gradient(
+    180deg,
+    rgba(3, 14, 9, .96),
+    rgba(5, 22, 14, .78)
+  );
+}
+
+.brand-icon {
+  border-color: rgba(75, 207, 148, .4);
+  color: #8ae6bd;
+  background: rgba(24, 125, 79, .15);
+}
+
+.hud-brand strong {
+  color: #e8f5ee;
+}
+
+.hud-brand small,
+.hud-stat > small {
+  color: #83ad96;
+}
+
+.hud-stat > strong {
+  color: #e7f5ec;
+}
+
+.health-stat > strong {
+  color: #53e2a4;
+}
+
+.health-track {
+  background: rgba(255, 255, 255, .12);
+}
+
+.health-fill {
+  background: linear-gradient(90deg, #168b5d, #57e9a8);
+}
+
+#pauseButton {
+  border-color: rgba(75, 207, 148, .35);
+  color: #8ae6bd;
+  background: rgba(20, 110, 72, .18);
+}
+
+/* MISSION OBJECTIVE */
+
+.mission-info {
+  border-color: rgba(75, 207, 148, .28);
+  background: rgba(4, 19, 12, .82);
+}
+
+.mission-info strong {
+  color: #8ae6bd;
+}
+
+.mission-info span {
+  color: #c0dfce;
+}
+
+.mission-track {
+  background: rgba(255, 255, 255, .12);
+}
+
+#missionProgress {
+  background: linear-gradient(90deg, #168b5d, #8ae6bd);
+}
+
+/* BOSS HEALTH */
+
+.boss-hud {
+  border-color: rgba(237, 101, 117, .5);
+  background: rgba(34, 8, 16, .84);
+}
+
+.boss-title {
+  color: #ff9eaa;
+}
+
+.boss-track {
+  background: rgba(237, 101, 117, .2);
+}
+
+#bossHealth {
+  background: linear-gradient(90deg, #c6284b, #ff8293);
+}
+
+/* POWER-UP STATUS */
+
+.power-status {
+  border-color: rgba(75, 207, 148, .38);
+  color: #a8f1ca;
+  background: rgba(4, 25, 15, .88);
+}
+
+/* TOAST */
+
+.toast {
+  border-color: rgba(75, 207, 148, .5);
+  color: #a8f1ca;
+  background: rgba(4, 19, 11, .97);
+}
+
+/* MOBILE CONTROLS */
+
+.mobile-fire {
+  border-color: rgba(237, 101, 117, .9);
+  color: #fff3eb;
+  background: radial-gradient(
+    circle,
+    rgba(193, 44, 69, .8),
+    rgba(39, 9, 20, .96)
+  );
+  box-shadow: 0 0 22px rgba(237, 101, 117, .2);
+}
+
+.mobile-special {
+  border-color: rgba(75, 207, 148, .9);
+  color: #a8f1ca;
+  background: radial-gradient(
+    circle,
+    rgba(27, 145, 93, .75),
+    rgba(4, 25, 15, .97)
+  );
+  box-shadow: 0 0 22px rgba(75, 207, 148, .2);
+}
+
+.mobile-special:active {
+  background: #176b4b;
+}
+
+/* RESULTS */
+
+.result-stats > div {
+  border-color: rgba(75, 207, 148, .2);
+  background: rgba(25, 110, 72, .1);
+}
+
+.result-stats strong {
+  color: #8ae6bd;
+}
+
+.success-text {
+  color: #53e2a4;
+}
+
+.danger-text {
+  color: #ff7185;
+}
+
+/* SCROLLBARS */
+
+.panel::-webkit-scrollbar-track {
+  background: #0b1b13;
+}
+
+.panel::-webkit-scrollbar-thumb {
+  background: #287b55;
+}
+
+/* EXTRA ELEMENTS */
+
+.saved-progress,
+.hangar-message {
+  color: #86a99a;
+}
+
+.home-stats > div,
+.result-stats > div {
+  border-color: rgba(75, 207, 148, .2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
